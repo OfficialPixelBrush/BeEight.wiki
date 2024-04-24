@@ -1,0 +1,1 @@
+Welcome to the BeEight wiki! It provides a nice overview of the B8 architecture and it's instructions. Overall, it's simply an evolution of the B4 and it's capabilities, with a more RISC-like approach.
