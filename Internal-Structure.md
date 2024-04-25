@@ -1,0 +1,2 @@
+# Program Counter
+For operations where the Address moves elsewhere temporarily, there exists a Buffer for the Program Counter, where it is pushed to and later popped from to restore it. This Register is called "Program Counter Storage" or **PCS** for short.
