@@ -58,10 +58,10 @@ The compare mode is provided by the non-instruction nybble of the first byte.
 | #   | CMP Mode  | Function                      |
 | --- | --------- | ----------------------------- |
 | 0   | Set       | Sets Condition Flag           |
-| 1   | Zero      | Sets Condition Flag if A == 0 |
-| 2   | Equal     | Sets if A == op2              |
-| 3   | Sign      | Sets if highest bit of A == 1 |
-| 4   | Reset     | Reset Condition Flag          |
-| 5   | Not Zero  | Sets Condition Flag if A != 0 |
-| 6   | Not Equal | Set if Carry Flag is A != op2 |
+| 1   | Reset     | Reset Condition Flag          |
+| 2   | Zero      | Sets Condition Flag if A == 0 |
+| 3   | Not Zero  | Sets Condition Flag if A != 0 |
+| 4   | Equal     | Sets if A == op2              |
+| 5   | Not Equal | Set if Carry Flag is A != op2 |
+| 6   | Sign      | Sets if highest bit of A == 1 |
 | 7   | Not Sign  | Set if highest bit of A != 1  |
