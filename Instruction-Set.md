@@ -3,13 +3,13 @@ The Instruction set of the B8 is as follows.
 | #   | Instruction | Meaning    | Immediate          | Address               |
 | --- | ----------- | ---------- | ------------------ | --------------------- |
 | 0/8 | LD          | Load       | A = op2            | A = \[op\]            |
-| 1/9 | ST          | Store      | -                  | \[op\] = A            |
+| 1/9 | ST          | Store      | op2 = A            | \[op\] = A            |
 | 2/A | ADD         | Add        | A = A + op2        | A = A + \[op\]        |
 | 3/B | NAND        | Nand       | A = A **nand** op2 | A = A **nand** \[op\] |
-| 4/C | JP          | Jump       | PC = op            | PC = \[op\]           |
+| 4/C | CMP         | Compare    | C = A **cond** op2 | C = A **cond**        | 
 | 5/D | STP         | Store PC   | -                  | \[op\] = PC           |
-| 6/E | JPC         | Jump Cond. | PC = op (1 ? c)    | PC = \[op\] (1 ? c)   |
-| 7/F | CMP         | Compare    | C = A **cond** op2 | C = A **cond** \[op\] | 
+| 6/E | JP          | Jump       | PC = op            | PC = \[op\]           |
+| 7/F | JPC         | Jump Cond. | PC = op (1 ? c)    | PC = \[op\] (1 ? c)   |
 
 # Structure
 Bytes are stored in Big Endian Order.
@@ -34,34 +34,35 @@ This instruction adds either the immediate or the contents of the pointed at mem
 ## NAND
 This instruction NAND either the immediate or the contents of the pointed at memory location with the Accumulator, then store the result of this into the Accumulator once again.
 
-## JP
-(**J**um**P**)
-
-This instruction writes the immediate, or the value the immediate points to, onto the Program Counter.
-
-## STP
-(**ST**ore **P**rogram Counter)
-
-This instruction stores the Program Counter at the specified location.
-
-## JPC
-(**J**um**P** **C**onditional)
-
-This instruction acts exactly like JP, except it checks for the status of the Conditional Flag. It will only jump if the Flag is raised.
-
 ## CMP
 (**C**o**MP**are)
 
 This instruction is used to set or reset the conditional flag, based on several conditions.
 The compare mode is provided by the non-instruction nybble of the first byte.
 
-| #   | CMP Mode  | Function                      |
-| --- | --------- | ----------------------------- |
-| 0   | Set       | Sets Condition Flag           |
-| 1   | Reset     | Reset Condition Flag          |
-| 2   | Zero      | Sets Condition Flag if A == 0 |
-| 3   | Not Zero  | Sets Condition Flag if A != 0 |
-| 4   | Equal     | Sets if A == op2              |
-| 5   | Not Equal | Set if Carry Flag is A != op2 |
-| 6   | Sign      | Sets if highest bit of A == 1 |
-| 7   | Not Sign  | Set if highest bit of A != 1  |
+| #   | Bit0 = 0                      | Bit0 = 1                      |
+| --- | ----------------------------- | ----------------------------- |
+| 0/1 | Sets Condition Flag           | Reset Condition Flag          |
+| 2/3 | Sets Condition Flag if A == 0 | Sets Condition Flag if A != 0 |
+| 4/5 | Sets if A == op2              | Set if Carry Flag is A != op2 |
+| 6/7 | Sets if highest bit of A == 1 | Set if highest bit of A != 1  |
+| 8/9 | Sets if Dev0 == 1             | Sets if Dev0 != 1             |
+| A/B | Sets if Dev1 == 1             | Sets if Dev1 != 1             |
+| C/D | Sets if Dev2 == 1             | Sets if Dev2 != 1             |
+| E/F | Sets if Dev3 == 1             | Sets if Dev3 != 1             |
+
+Most compares are only 1 Byte, due to not requiring an additional operand. The only exception is the equal comparison, due to needing a number to compare against.
+## STP
+(**ST**ore **P**rogram Counter)
+
+This instruction stores the Program Counter at the specified location.
+
+## JP
+(**J**um**P**)
+
+This instruction writes the immediate, or the value the immediate points to, onto the Program Counter.
+
+## JPC
+(**J**um**P** **C**onditional)
+
+This instruction acts exactly like JP, except it checks for the status of the Conditional Flag. It will only jump if the Flag is raised.
