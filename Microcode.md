@@ -22,7 +22,6 @@ inc
 om ia
 inc
 nxt
-
 ```
 
 Let's talk about each micro instruction step-by-step.
