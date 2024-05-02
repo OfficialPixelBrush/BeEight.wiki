@@ -22,7 +22,7 @@ The main register of the processor. It is the final destination for all Load and
 ## ALU Buffer
 This is a temporary register, used to buffer the result of the ALU, to prevent a race condition, where the ALU updates it's outputs, as the Accumulator is overwritten with the result of the artithmetic operation.
 
-# ALU
+# Arithmetic Logic Unit
 The Arithmetic Logic Unit, ALU for short, is responsible for handling the arthimetic operations of the Processor. In this case, this is limited to addition, and NANDing.
 
 # Conditional Flag and Compare
