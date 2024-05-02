@@ -6,7 +6,7 @@ The Instruction set of the B8 is as follows.
 | 1/9 | ST          | Store      | op2 = A            | \[op\] = A            |
 | 2/A | ADD         | Add        | A = A + op2        | A = A + \[op\]        |
 | 3/B | NAND        | Nand       | A = A **nand** op2 | A = A **nand** \[op\] |
-| 4/C | CMP         | Compare    | C = A **cond** op2 | C = A **cond**        | 
+| 4/C | CMP         | Compare    | C = A **cond** op2 | C = A **cond** ALU    | 
 | 5/D | SPC         | Store PC   | -                  | \[op\] = PC           |
 | 6/E | JP          | Jump       | PC = op            | PC = \[op\]           |
 | 7/F | JPC         | Jump Cond. | PC = op (1 ? c)    | PC = \[op\] (1 ? c)   |
@@ -40,18 +40,19 @@ This instruction NAND either the immediate or the contents of the pointed at mem
 This instruction is used to set or reset the conditional flag, based on several conditions.
 The compare mode is provided by the non-instruction nybble of the first byte.
 
-| #   | Bit0 = 0                      | Bit0 = 1                      |
-| --- | ----------------------------- | ----------------------------- |
-| 0/1 | Sets Condition Flag           | Reset Condition Flag          |
-| 2/3 | Sets Condition Flag if A == 0 | Sets Condition Flag if A != 0 |
-| 4/5 | Sets if A == op2              | Set if Carry Flag is A != op2 |
-| 6/7 | Sets if highest bit of A == 1 | Set if highest bit of A != 1  |
-| 8/9 | Sets if Dev0 == 1             | Sets if Dev0 != 1             |
-| A/B | Sets if Dev1 == 1             | Sets if Dev1 != 1             |
-| C/D | Sets if Dev2 == 1             | Sets if Dev2 != 1             |
-| E/F | Sets if Dev3 == 1             | Sets if Dev3 != 1             |
+| #   | Bit0 = 0             | Bit0 = 1             |
+| --- | -------------------- | -------------------- |
+| 0/1 | Sets Condition Flag  | Reset Condition Flag |
+| 2/3 | Sets if ALU == value | Sets if ALU != value |
+| 4/5 | Sets if ALU < value  | Sets if ALU >= value |
+| 6/7 | Sets if ALU > value  | Sets if ALU <= value |
+| 8/9 | Sets if Dev0 == 1    | Sets if Dev0 != 1    |
+| A/B | Sets if Dev1 == 1    | Sets if Dev1 != 1    |
+| C/D | Sets if Dev2 == 1    | Sets if Dev2 != 1    |
+| E/F | Sets if Dev3 == 1    | Sets if Dev3 != 1    |
 
-Most compares are only 1 Byte, due to not requiring an additional operand. The only exception is the equal comparison, due to needing a number to compare against.
+The number `value`, in this case, represents either an immediate Value or the current contents of the Accumulator. All comparisons are done with the current contents of the ALU Buffer.
+
 ## SPC
 (**S**ore **P**rogram **C**ounter)
 
