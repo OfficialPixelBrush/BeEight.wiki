@@ -9,7 +9,7 @@ The Instruction set of the B8 is as follows.
 | 4/C | CMP         | Compare    | C = A **cond** op2 | C = A **cond** ALU    | 
 | 5/D | SPC         | Store PC   | -                  | \[op\] = PC           |
 | 6/E | JP          | Jump       | PC = op            | PC = \[op\]           |
-| 7/F | JPC         | Jump Cond. | PC = op (1 ? c)    | PC = \[op\] (1 ? c)   |
+| 7/F | JPC         | Jump Cond. | PC = op (1 ? C)    | PC = \[op\] (1 ? C)   |
 
 # Structure
 Bytes are stored in Big Endian Order.
