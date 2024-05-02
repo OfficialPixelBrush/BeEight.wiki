@@ -32,7 +32,7 @@ This instruction serves to store data from the Accumulator to a desired memory l
 This instruction adds either the immediate or the contents of the pointed at memory location onto the Accumulator. If the resulting value is larger than 0xFF, it'll result in the Conditional Flag being set. If not, the conditional flag will be reset.
 
 ## NAND
-This instruction NAND either the immediate or the contents of the pointed at memory location with the Accumulator, then store the result of this into the Accumulator once again.
+This instruction NANDs either the immediate or the contents of the pointed at memory location with the Accumulator, then store the result of this into the Accumulator once again.
 
 ## CMP
 (**C**o**MP**are)
