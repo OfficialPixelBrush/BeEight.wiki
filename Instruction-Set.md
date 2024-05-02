@@ -7,7 +7,7 @@ The Instruction set of the B8 is as follows.
 | 2/A | ADD         | Add        | A = A + op2        | A = A + \[op\]        |
 | 3/B | NAND        | Nand       | A = A **nand** op2 | A = A **nand** \[op\] |
 | 4/C | CMP         | Compare    | C = A **cond** op2 | C = A **cond**        | 
-| 5/D | STP         | Store PC   | -                  | \[op\] = PC           |
+| 5/D | SPC         | Store PC   | -                  | \[op\] = PC           |
 | 6/E | JP          | Jump       | PC = op            | PC = \[op\]           |
 | 7/F | JPC         | Jump Cond. | PC = op (1 ? c)    | PC = \[op\] (1 ? c)   |
 
@@ -32,7 +32,7 @@ This instruction serves to store data from the Accumulator to a desired memory l
 This instruction adds either the immediate or the contents of the pointed at memory location onto the Accumulator. If the resulting value is larger than 0xFF, it'll result in the Conditional Flag being set. If not, the conditional flag will be reset.
 
 ## NAND
-This instruction NANDs either the immediate or the contents of the pointed at memory location with the Accumulator, then store the result of this into the Accumulator once again.
+This instruction NAND either the immediate or the contents of the pointed at memory location with the Accumulator, then store the result of this into the Accumulator once again.
 
 ## CMP
 (**C**o**MP**are)
@@ -52,8 +52,8 @@ The compare mode is provided by the non-instruction nybble of the first byte.
 | E/F | Sets if Dev3 == 1             | Sets if Dev3 != 1             |
 
 Most compares are only 1 Byte, due to not requiring an additional operand. The only exception is the equal comparison, due to needing a number to compare against.
-## STP
-(**ST**ore **P**rogram Counter)
+## SPC
+(**S**ore **P**rogram **C**ounter)
 
 This instruction stores the Program Counter at the specified location.
 
