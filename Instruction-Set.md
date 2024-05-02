@@ -36,6 +36,7 @@ This instruction adds either the immediate or the contents of the pointed at mem
 | --- | ------ | ---------------------------- |
 | 0   | SL     | Shifts the Accumulator Left  | 
 | 1   | SR     | Shifts the Accumulator Right |
+
 What operation is done is decided via the lowest Bit of the first Byte.
 Both Operations Shift the current value of the Condition Flag into the remaining Bit.
 
