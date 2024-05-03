@@ -5,6 +5,8 @@ This section describes some of the different sections the Processor contains.
 
 # Program Counter
 The Program/Address Counter is responsible for keeping track which part of memory is currently being accessed. This Counter is 12 Bits wide, and can thus point at 4096 distinct 8-Bit values, which it can interpret as either instructions or data.
+
+## Program Counter Storage
 Alongside the Program Counter, there exists the Program Counter Storage or PCS for short. The PCS Register is responsible for storing the current state of the Program Counter and restoring it later on. This register is exclusively used for the Address Mode.
 
 # Control Unit
