@@ -41,7 +41,7 @@ Here, we're already preparing the CPU for executing the next instruction, by inc
 ## nxt
 `nxt` (Next) is another special instruction. However, it works a little different than regular special instructions. It is triggered by simply setting the highest bit of the output nybble to high, no matter what other bits may be set. It will immediately reset the Instruction Counter to it's starting value, preparing it for execution of the next instruction the Program Counter is pointing at.
 
-# In conclusion
+# Full Microcode Table
 Thusly, the full Microcode Table has 256 possible states, though only a fraction are only ever used. A condensed version of the full microcode table would look like this:
 
 | #   | Output Mnemonic | Input Mnemonic |
@@ -59,7 +59,7 @@ Thusly, the full Microcode Table has 256 possible states, though only a fraction
 | A   | nxt             | -              |
 | B   | nxt             | -              |
 | C   | nxt             | -              |
-| D   | nxt             | cf             | 
+| D   | nxt             | cf             |
 | E   | nxt             | inc            |
 | F   | nxt             | -              |
 
