@@ -54,14 +54,17 @@ Thusly, the full Microcode Table has 256 possible states, though only a fraction
 | 5   | oalu            | ialu           |
 | 6   | opc             | ipc            |
 | 7   | opcs            | ipcs           |
-| 8   | nxt             | -              | 
-| 9   | nxt             | -              |
+| 8   | nxt             | -              |
+| 9   | nxt             | pcsu           |
 | A   | nxt             | -              |
 | B   | nxt             | -              |
 | C   | nxt             | -              |
-| D   | nxt             | ucf            |
+| D   | nxt             | cf             | 
 | E   | nxt             | inc            |
-| F   | nxt             | opcsu          |
+| F   | nxt             | -              |
+
+## pcsu
+`pcsu` (Program Counter Storage Upper) is responsible for putting the upper byte of the Program Counter Storage into Memory. Technically, this instruction is written as `opcs im`, however, the special flag is raised to denote that the upper byte should be output, instead of the lower byte.
 
 ## ucf
 `ucf` (Update Conditional Flag) is responsible for updating the contents of the Conditional Flag Register.
