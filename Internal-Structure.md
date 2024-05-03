@@ -27,5 +27,5 @@ This is a temporary register, used to buffer the result of the ALU, to prevent a
 # Arithmetic Logic Unit
 The Arithmetic Logic Unit, ALU for short, is responsible for handling the arthimetic operations of the Processor. In this case, this is limited to addition, and NANDing.
 
-# Conditional Flag and Compare
+## Conditional Flag/Compare
 Grouped with the ALU exists the Conditional Flag. It is where the carry of an addition goes, but also where the result of a Compare Instruction goes.
