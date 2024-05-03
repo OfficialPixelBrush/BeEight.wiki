@@ -10,7 +10,7 @@ The Program/Address Counter is responsible for keeping track which part of memor
 Alongside the Program Counter, there exists the Program Counter Storage or PCS for short. The PCS Register is responsible for storing the current state of the Program Counter and restoring it later on. This register is exclusively used for the Address Mode.
 
 # Control Unit
-The I/O Control Unit is responsible for executing the computers Microcode, and deciding which Registers output to the internal or external Databus. This is achieved with the signals detailed on the [Microcode](Microcode) Page.
+The Control Unit is responsible for executing the computers Microcode, and deciding which Registers output to the internal or external Databus. This is achieved with the signals detailed on the [Microcode](Microcode) Page.
 The current instruction is loaded by the microcode, and then stepped through by the Instruction Counter, then decoded into the individual source and destination registers by a pair of demultiplexers.
 
 # Registers
