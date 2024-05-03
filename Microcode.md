@@ -15,6 +15,7 @@ The registers that're addressed this way are mapped as follows:
 | 6   | pc       | Program Counter         |
 | 7   | pcs      | Program Counter Storage |
 
+# Example Microcode
 As an example, the microcode to load an immediate value into the Accumulator looks as follows.
 ```
 om ipb
