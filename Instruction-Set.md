@@ -66,7 +66,7 @@ Examples:
 `CMP EQ` will check if the contents of the Accumulator are equal to the contents of the ALU Buffer.
 
 ## SPC
-(**S**ore **P**rogram **C**ounter)
+(**S**tore **P**rogram **C**ounter)
 
 This instruction stores the Program Counter at the specified location. The provided Address can also be used as a Pointer to another Address.
 
