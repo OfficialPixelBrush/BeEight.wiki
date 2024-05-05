@@ -3,11 +3,11 @@ The Instruction set of the B8 is as follows.
 | #   | Instruction | Meaning    | Immediate          | Address             |
 | --- | ----------- | ---------- | ------------------ | ------------------- |
 | 0/8 | LD          | Load       | A = op2            | A = \[op\]          |
-| 1/9 | ST          | Store      | -                  | \[op\] = A          | 
+| 1/9 | ST          | Store      | \[op\] = A         | \[\[op\]\] = A      |
 | 2/A | ADD         | Add        | A = A + op2        | A = A + \[op\]      |
 | 3/B | SL/SR/NAND  | Shift/Nand | A = A **op**       | A = A **nand** op2  |
 | 4/C | CMP         | Compare    | C = A **cond** op2 | C = A **cond** ALU  |
-| 5/D | SPC         | Store PC   | -                  | \[op\] = PC         |
+| 5/D | SPC         | Store PC   | \[op\] = PC        | \[\[op\]\] = PC     | 
 | 6/E | JP          | Jump       | PC = op            | PC = \[op\]         |
 | 7/F | JPC         | Jump Cond. | PC = op (1 ? c)    | PC = \[op\] (1 ? c) |
 
@@ -26,7 +26,7 @@ This instruction is responsible for loading Data into the Accumulator, either vi
 ## ST
 (**ST**ore)
 
-This instruction serves to store data from the Accumulator to a desired memory location.
+This instruction serves to store data from the Accumulator to a desired memory location. The provided Address can also be used as a Pointer to another Address.
 
 ## ADD
 This instruction adds either the immediate or the contents of the pointed at memory location onto the Accumulator. If the resulting value is larger than 0xFF, it'll result in the Conditional Flag being set. If not, the conditional flag will be reset. This instruction will also update the ALU Buffer.
@@ -68,7 +68,7 @@ Examples:
 ## SPC
 (**S**ore **P**rogram **C**ounter)
 
-This instruction stores the Program Counter at the specified location.
+This instruction stores the Program Counter at the specified location. The provided Address can also be used as a Pointer to another Address.
 
 ## JP
 (**J**um**P**)
@@ -81,22 +81,22 @@ This instruction writes the immediate, or the value the immediate points to, ont
 This instruction acts exactly like JP, except it checks for the status of the Conditional Flag. It will only jump if the Flag is raised.
 
 # Full Instruction Set Table
-| #   | #2   | Mnemonic | Name                           | Syntax          | Function                                                                                  |
-| --- | ---- | -------- | ------------------------------ | --------------- | ----------------------------------------------------------------------------------------- |
-| 0   | OP   | LD       | Load                           | `LD 0x55`       | Loads 55 into Accumulator                                                                 |
-| 1   |      | -        | -                              | -               | -                                                                                         |
-| 2   | OP   | ADD      | Add                            | `ADD 0x01`      | Adds 1 to the Accumulator                                                                 |
-| 3   | 0    | SL       | Shift Left                     | `SL`            | Shifts the Accumulator to the Left                                                        |
-| 3   | 1    | SR       | Shift Right                    | `SR`            | Shifts the Accumulator to the Right                                                       |
-| 4   | 0-F  | CMP      | Compare                        | `CMP cond,0x55` | Sets Conditional Flag if the Accumulator meets a condition when compared with 55          |
-| 5   |      | -        | -                              | -               | -                                                                                         |
-| 6   | ADDR | JP       | Jump                           | `JP 0x14F`      | Jump to Address 0x14F                                                                     |
-| 7   | ADRR | JPC      | Jump Conditionally             | `JPC 0x612`     | Jump to Address 0x612 if the Conditional Flag is Set                                      |
-| 8   | ADDR | LD       | Load from Address              | `LD [0x555]`    | Load from Memory Location 0x555                                                           |
-| 9   | ADDR | ST       | Store via Address              | `ST [0x333]`    | Stores Accumulator into Memory Location 0x055                                             |
-| A   | ADDR | ADD      | Add from Address               | `ADD [0x514]`   | Add the Contents of Address 0x514 to Accumulator                                          |
-| B   | OP   | NAND     | Nand                           | `NAND 0x55`     | NAND the Accumulator with 0x55                                                            |
-| C   | 0-F  | CMP      | Compare                        | `CMP cond`      | Sets the Conditional Flag if the Accumulator meets a condition when compared with the ALU | 
-| D   | ADDR | SPC      | Storage Program Counter        | `SPC [0xFFE]`   | Will store the lower Byte of the Program Counter at 0xFFE and the upper Byte at 0xFFF     |
-| E   | ADDR | JP       | Jump via Address               | `JP [0x123]`    | Jump to the Address provided at Memory Location 0x123 and 0x124                           |
-| F   | ADDR | JPC      | Jump Conditionally via Address | `JPC [0x123]`   | Same as Jump via Address, just Conditionally                                              |
+| #   | #2   | Mnemonic | Name                           | Syntax          | Function                                                                                       |
+| --- | ---- | -------- | ------------------------------ | --------------- | ---------------------------------------------------------------------------------------------- |
+| 0   | OP   | LD       | Load                           | `LD 0x55`       | Loads 55 into Accumulator                                                                      |
+| 1   | ADDR | ST       | Store to Address               | `ST [0x333]`    | Stores Accumulator into Memory Location 0x055                                                  |
+| 2   | OP   | ADD      | Add                            | `ADD 0x01`      | Adds 1 to the Accumulator                                                                      |
+| 3   | 0    | SL       | Shift Left                     | `SL`            | Shifts the Accumulator to the Left                                                             |
+| 3   | 1    | SR       | Shift Right                    | `SR`            | Shifts the Accumulator to the Right                                                            |
+| 4   | 0-F  | CMP      | Compare                        | `CMP cond,0x55` | Sets Conditional Flag if the Accumulator meets a condition when compared with 55               |
+| 5   | ADDR | SPC      | Storage Program Counter        | `SPC [0xFFE]`   | Will store the lower Byte of the Program Counter at 0xFFE and the upper Byte at 0xFFF          |
+| 6   | ADDR | JP       | Jump                           | `JP 0x14F`      | Jump to Address 0x14F                                                                          |
+| 7   | ADRR | JPC      | Jump Conditionally             | `JPC 0x612`     | Jump to Address 0x612 if the Conditional Flag is Set                                           |
+| 8   | ADDR | LD       | Load from Address              | `LD [0x555]`    | Load from Memory Location 0x555                                                                |
+| 9   | ADDR | ST       | Store via Address              | `ST [[0x333]]`  | Stores Accumulator at Memory Location pointed at by Memory Location 0x055                      |
+| A   | ADDR | ADD      | Add from Address               | `ADD [0x514]`   | Add the Contents of Address 0x514 to Accumulator                                               |
+| B   | OP   | NAND     | Nand                           | `NAND 0x55`     | NAND the Accumulator with 0x55                                                                 |
+| C   | 0-F  | CMP      | Compare                        | `CMP cond`      | Sets the Conditional Flag if the Accumulator meets a condition when compared with the ALU      |
+| D   | ADDR | SPC      | Storage Program Counter        | `SPC [[0xFFE]]` | Will store the lower Byte of the Program Counter at the Location Pointed at by 0xFFE and 0xFFF | 
+| E   | ADDR | JP       | Jump via Address               | `JP [0x123]`    | Jump to the Address provided at Memory Location 0x123 and 0x124                                |
+| F   | ADDR | JPC      | Jump Conditionally via Address | `JPC [0x123]`   | Same as Jump via Address, just Conditionally                                                   |
