@@ -5,11 +5,11 @@ The Instruction set of the B8 is as follows.
 | 0/8 | LD          | Load       | `A = op2`         | `A = [op]`          |
 | 1/9 | ST          | Store      | `[op] = A`        | `[[op]] = A`        |
 | 2/A | ADD         | Add        | `A = A + op2`     | `A = A + [op]`      |
-| 3/B | SL/SR/NAND  | Shift/Nand | `A = A << 1`      | `A = A nand op2`    |
+| 3/B | SL/SR/NAND  | Shift/Nand | `A = A <</>> 1`   | `A = A nand op2`    | 
 | 4/C | CMP         | Compare    | `C = A ? op2`     | `C = A ? ALU`       |
 | 5/D | SPC         | Store PC   | `[op] = PC`       | `[[op]] = PC`       |
 | 6/E | JP          | Jump       | `PC = op`         | `PC = [op]`         |
-| 7/F | JPC         | Jump Cond. | `PC = op (1 ? c)` | `PC = [op] (1 ? c)` | 
+| 7/F | JPC         | Jump Cond. | `PC = op (1 ? c)` | `PC = [op] (1 ? c)` |
 
 # Structure
 Bytes are stored in Big Endian Order.
