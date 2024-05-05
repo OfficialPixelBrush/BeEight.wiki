@@ -3,7 +3,7 @@ The Instruction set of the B8 is as follows.
 | #   | Instruction | Meaning    | Immediate          | Address             |
 | --- | ----------- | ---------- | ------------------ | ------------------- |
 | 0/8 | LD          | Load       | A = op2            | A = \[op\]          |
-| 1/9 | ST          | Store      | \[op\] = A         | \[\[op\]\] = A      |
+| 1/9 | ST          | Store      | \[op\] = A         | `[[op]] = A`      |
 | 2/A | ADD         | Add        | A = A + op2        | A = A + \[op\]      |
 | 3/B | SL/SR/NAND  | Shift/Nand | A = A **op**       | A = A **nand** op2  |
 | 4/C | CMP         | Compare    | C = A **cond** op2 | C = A **cond** ALU  |
