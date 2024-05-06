@@ -1,15 +1,15 @@
 The Instruction set of the B8 is as follows.
 
-| #   | Instruction | Meaning    | Immediate         | Address             |
-| --- | ----------- | ---------- | ----------------- | ------------------- |
-| 0/8 | LD          | Load       | `A = op2`         | `A = [op]`          |
-| 1/9 | ST          | Store      | `[op] = A`        | `[[op]] = A`        |
-| 2/A | ADD         | Add        | `A = A + op2`     | `A = A + [op]`      |
-| 3/B | SL/SR/NAND  | Shift/Nand | `A = A <</>> 1`   | `A = A nand op2`    | 
-| 4/C | CMP         | Compare    | `C = A ? op2`     | `C = A ? ALU`       |
-| 5/D | SPC         | Store PC   | `[op] = PC`       | `[[op]] = PC`       |
-| 6/E | JP          | Jump       | `PC = op`         | `PC = [op]`         |
-| 7/F | JPC         | Jump Cond. | `PC = op (1 ? c)` | `PC = [op] (1 ? c)` |
+| #   | Instruction | Meaning    | Immediate (bit3 low) | Pointed (bit3 high) | Address             |
+| --- | ----------- | ---------- | -------------------- | ------------------- | ------------------- |
+| 0/8 | LD          | Load       | `A = op2`            | `A = [IDX]`         | `A = [op]`          |
+| 1/9 | ST          | Store      | -                    | `[IDX] = A`         | `[op] = A`          |
+| 2/A | ADD         | Add        | `A = A + op2`        | `A = A + [IDX]`     | `A = A + [op]`      |
+| 3/B | SL/SR/NAND  | Bitops     | `A = A bitop op2`    | `A = A bitop [IDX]` | `A = A nand [op]`   |
+| 4/C | CMP         | Compare    | `C = A ? op2`        | `C = A ? [IDX]`     | `IDX++`             |
+| 5/D | SPC         | Store PC   | `IDX = op`           | "                   | `[op] = PC`         |
+| 6/E | JP          | Jump       | `PC = op`            | "                   | `PC = [op]`         |
+| 7/F | JPC         | Jump Cond. | `PC = op (1 ? c)`    | "                   | `PC = [op] (1 ? c)` |
 
 # Structure
 Bytes are stored in Big Endian Order.
@@ -51,13 +51,9 @@ The compare mode is provided by the non-instruction nybble of the first byte.
 | #   | Bit0 = 0            | Bit0 = 1             |
 | --- | ------------------- | -------------------- |
 | 0/1 | Sets Condition Flag | Reset Condition Flag |
-| 2/3 | Sets if A == value  | Sets if A != value   |
-| 4/5 | Sets if A < value   | Sets if A >= value   |
-| 6/7 | Sets if A > value   | Sets if A <= value   | 
-| 8/9 | Sets if Dev0 == 1   | Sets if Dev0 != 1    |
-| A/B | Sets if Dev1 == 1   | Sets if Dev1 != 1    |
-| C/D | Sets if Dev2 == 1   | Sets if Dev2 != 1    |
-| E/F | Sets if Dev3 == 1   | Sets if Dev3 != 1    |
+| 1/3 | Sets if A == value  | Sets if A != value   |
+| 2/5 | Sets if A < value   | Sets if A >= value   |
+| 3/7 | Sets if A > value   | Sets if A <= value   | 
 
 The number `value`, in this case, represents either an immediate Value or the current contents of the ALU Buffer. All comparisons are done with the Accumulator.
 
