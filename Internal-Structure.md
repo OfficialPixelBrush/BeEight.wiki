@@ -1,7 +1,7 @@
 This section describes some of the different sections the Processor contains.
 
 # Diagram
-![beEight_05_labels](https://github.com/OfficialPixelBrush/BeEight/assets/23031327/bff445fc-508a-4fcb-abb9-18e98f864ce9)
+![beEight_09](https://github.com/OfficialPixelBrush/BeEight/assets/23031327/34db0c81-f3ef-4c7e-ae24-8894cd8906fa)
 
 # Program Counter
 The Program/Address Counter is responsible for keeping track which part of memory is currently being accessed. This Counter is 12 Bits wide, and can thus point at 4096 distinct 8-Bit values, which it can interpret as either instructions or data.
